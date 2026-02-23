@@ -1,0 +1,8 @@
+# Task
+
+- [x] Create [implementation_plan.md](file:///c:/Users/millh/.gemini/antigravity/brain/3adff1af-4ee8-49bb-87c2-fba52eacafaf/implementation_plan.md)
+- [x] Install necessary dependencies (`@google/genai` and `lucide-react`)
+- [x] Create a [Chatbot](file:///c:/Users/millh/Local%20Documents/dev/crossword/src/components/Chatbot.jsx#6-158) component that allows asking questions about crossword clues
+- [x] Add an API key input to the chatbot
+- [x] Integrate the Chatbot into [App.jsx](file:///c:/Users/millh/Local%20Documents/dev/crossword/src/App.jsx)
+- [x] Verify the Chatbot works by running a local test

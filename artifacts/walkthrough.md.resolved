@@ -1,0 +1,43 @@
+# Crossword Creator Walkthrough
+
+> [!NOTE]
+> The Crossword Creator application has been fully implemented based on the requirements!
+
+## Completed Features
+
+### 1. Dynamic Grid Layout
+- Configure grid size dynamically (10x10, 15x15, 20x20).
+- Automatic generation of the grid structure.
+
+### 2. Interactive Editing Tools
+- **Type Letter Tool**: Click any empty cell and type characters. Navigate easily using Arrow keys or auto-advancing layout.
+- **Place Block Tool**: Click cells to toggle them between black indicator blocks and empty spaces.
+
+### 3. Automated Standard Numbering
+- The grid implements standard crossword numbering logic out-of-the-box.
+- Every time a block is placed or removed, the numbering recalculates dynamically.
+
+### 4. Coordinated Clue Editor
+- Across and Down clues are automatically populated corresponding to the numbers created by placing blocks.
+- The user can type clues next to the auto-generated hint number directly in the side panel.
+
+## Architecture
+```mermaid
+flowchart TD
+    A[GridState: width, height] --> B(createEmptyGrid)
+    B --> C{updateGridNumbering}
+    C -->|Recalculates| D[Numbered Grid]
+    D --> E[Render Grid UI]
+    C -->|Extracts Starts| F[Across Clues]
+    C -->|Extracts Starts| G[Down Clues]
+    F --> H[Render Clue Lists]
+    G --> H
+```
+
+## How to Test
+The application is ready and running locally.
+1. Open your browser to \`http://localhost:5173/\`.
+2. Try changing the Grid Size using the dropdown at the top.
+3. Switch to the **Place Block** tool and click around the grid to create a pattern. Notice the numbers appearing on the cells!
+4. Switch to the **Type Letter** tool and type a letter on one of the cells.
+5. Review the **Clues** panel on the right. You should see entries like "1.", "2.", corresponding to the numbered squares on the board. You can type hints for each word there.

@@ -1,0 +1,37 @@
+# Chatbot Integration
+
+Add a chatbot to the Crossword Creator application that helps the user with their crossword clues, using the Gemini API.
+
+## User Review Required
+> [!IMPORTANT]
+> The chatbot will require the user to input their Gemini API key in the UI before it can make requests to the model. We will use the model string `gemini-3-flash-preview` as requested. 
+
+## Proposed Changes
+
+### Dependencies
+- Install `@google/genai` for the modern Gemini API SDK.
+- Install `lucide-react` for chatbot UI icons.
+
+### Components
+#### [NEW] src/components/Chatbot.jsx
+- A chat interface component (could be a sliding drawer or a floating widget).
+- State for chat history, input field, and loading status.
+- State for entering the Gemini API key.
+- Functionality to communicate with the `gemini-3-flash-preview` model using `@google/genai`.
+- Prompts will include context about the current crossword clues to give the assistant situational awareness.
+
+#### [NEW] src/components/Chatbot.css
+- Styling for the chatbot floating window, message bubbles, and input fields matching the glass-panel premium aesthetic.
+
+#### [MODIFY] src/App.jsx
+- Import the `Chatbot` component.
+- Pass the current `acrossClues` and `downClues` to the chatbot so it can use them as context.
+- Add a toggle button in the header or floating button to open/close the chatbot.
+
+## Verification Plan
+
+### Manual Verification
+- Run the local dev server.
+- Open the Crossword app, open the chatbot, and enter a mock API key to test the flow.
+- Enter a real API key and ask the chatbot a question about a crossword clue.
+- Ask the chatbot a question referencing a specific clue in the grid to ensure context is passed properly.
